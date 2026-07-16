@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inbavel V. — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #1b1e26;
+    --bg-alt: #15171d;
+    --panel: #242832;
+    --panel-line: #333947;
+    --amber: #e8a33d;
+    --teal: #5fb3b3;
+    --text: #e9e7e1;
+    --muted: #8b92a5;
+    --danger: #d9695f;
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.6;
+    background-image:
+      linear-gradient(var(--panel-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--panel-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-attachment: fixed;
+    background-color: var(--bg);
+  }
+  body::before{
+    content:"";
+    position: fixed; inset:0;
+    background: radial-gradient(ellipse at 20% 0%, rgba(232,163,61,0.07), transparent 55%),
+                radial-gradient(ellipse at 90% 30%, rgba(95,179,179,0.06), transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .wrap{ max-width: 900px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: sticky; top:0; z-index: 10;
+    background: rgba(21,23,29,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--panel-line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content: space-between; padding: 14px 24px; }
+  .brand{ font-family: var(--mono); font-weight:700; color: var(--amber); font-size: 15px; letter-spacing: 0.02em; }
+  .brand span{ color: var(--muted); }
+  nav ul{ list-style:none; display:flex; gap: 22px; }
+  nav a{ color: var(--muted); text-decoration:none; font-family: var(--mono); font-size: 13px; transition: color .15s; }
+  nav a:hover{ color: var(--amber); }
+
+  /* ---------- HERO / TERMINAL ---------- */
+  header.hero{ padding: 72px 0 40px; }
+  .terminal{
+    background: var(--bg-alt);
+    border: 1px solid var(--panel-line);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px;
+    padding: 10px 14px;
+    background: #1f2229;
+    border-bottom: 1px solid var(--panel-line);
+  }
+  .dot{ width:11px; height:11px; border-radius:50%; }
+  .dot.r{ background:#e5675d; } .dot.y{ background:#e8b84b; } .dot.g{ background:#5fbf6e; }
+  .term-title{ margin-left: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .term-body{ padding: 26px 26px 30px; font-family: var(--mono); font-size: 14px; }
+  .term-body .line{ margin-bottom: 6px; }
+  .prompt{ color: var(--teal); }
+  .cmd{ color: var(--text); }
+  .out-key{ color: var(--muted); }
+  .out-val{ color: var(--text); }
+  .name-out{
+    font-family: var(--display);
+    font-size: clamp(34px, 6vw, 56px);
+    font-weight: 700;
+    color: var(--text);
+    margin: 14px 0 6px;
+    border-right: 3px solid var(--amber);
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    animation: type 1.4s steps(9,end) 0.3s forwards, blink 0.8s step-end infinite;
+  }
+  @keyframes type{ from{ width:0 } to{ width: 9ch } }
+  @keyframes blink{ 50%{ border-color: transparent; } }
+  .role-line{ color: var(--amber); font-size: 15px; margin-bottom: 18px; }
+  .objective{ color: var(--muted); max-width: 62ch; font-family: var(--body); font-size: 14.5px; }
+  .cta-row{ margin-top: 22px; display:flex; gap: 12px; flex-wrap: wrap; }
+  .btn{
+    font-family: var(--mono); font-size: 13px;
+    padding: 10px 16px; border-radius: 6px;
+    border: 1px solid var(--panel-line);
+    color: var(--text); text-decoration: none;
+    transition: all .15s;
+  }
+  .btn.primary{ background: var(--amber); color: #1b1e26; border-color: var(--amber); font-weight:700; }
+  .btn.primary:hover{ background: #f3b458; }
+  .btn:hover{ border-color: var(--teal); color: var(--teal); }
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{ padding: 56px 0; border-top: 1px solid var(--panel-line); }
+  .eyebrow{
+    font-family: var(--mono); font-size: 12px; color: var(--amber);
+    text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 8px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{ content:"//"; color: var(--muted); }
+  h2{ font-family: var(--display); font-size: 28px; font-weight: 700; margin-bottom: 22px; }
+
+  /* ---------- CHARACTER SHEET (Education as stats) ---------- */
+  .sheet{
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    border-radius: 10px;
+    padding: 26px;
+  }
+  .sheet-head{ display:flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .sheet-head .who{ font-family: var(--display); font-weight: 600; font-size: 18px; }
+  .sheet-head .lvl{ font-family: var(--mono); font-size: 12px; color: var(--teal); border:1px solid var(--teal); padding: 3px 10px; border-radius: 20px; }
+  .stat-row{ margin-bottom: 18px; }
+  .stat-label{ display:flex; justify-content: space-between; font-family: var(--mono); font-size: 13px; margin-bottom: 6px; }
+  .stat-label b{ color: var(--text); font-weight: 500; }
+  .stat-label .score{ color: var(--amber); }
+  .bar-track{ height: 10px; background: var(--bg-alt); border-radius: 6px; overflow: hidden; border: 1px solid var(--panel-line); }
+  .bar-fill{ height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--teal), var(--amber)); width:0; transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+  .sheet-foot{ margin-top: 22px; display:flex; gap: 22px; flex-wrap: wrap; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+  .sheet-foot b{ color: var(--text); }
+
+  /* ---------- INVENTORY (skills) ---------- */
+  .inventory{ display:grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .item{
+    background: var(--panel); border: 1px solid var(--panel-line); border-radius: 8px;
+    padding: 16px 14px; text-align:center; transition: transform .15s, border-color .15s;
+  }
+  .item:hover{ transform: translateY(-3px); border-color: var(--amber); }
+  .item .glyph{ font-family: var(--mono); font-weight:800; font-size: 20px; color: var(--amber); margin-bottom: 8px; }
+  .item .label{ font-size: 12.5px; color: var(--text); }
+
+  /* ---------- ACHIEVEMENTS (certs + strengths) ---------- */
+  .grid-2{ display:grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 640px){ .grid-2{ grid-template-columns: 1fr; } }
+  .badge-list{ display:flex; flex-direction: column; gap: 10px; }
+  .badge{
+    display:flex; align-items:center; gap: 12px;
+    background: var(--panel); border: 1px solid var(--panel-line); border-radius: 8px;
+    padding: 12px 14px; font-size: 13.5px;
+  }
+  .badge .ic{
+    width: 30px; height:30px; flex-shrink:0; border-radius: 6px;
+    background: rgba(232,163,61,0.12); color: var(--amber);
+    display:flex; align-items:center; justify-content:center; font-family: var(--mono); font-weight:700; font-size: 13px;
+  }
+  .tag-row{ display:flex; flex-wrap: wrap; gap: 8px; }
+  .tag{
+    font-family: var(--mono); font-size: 12px; color: var(--teal);
+    border: 1px solid rgba(95,179,179,0.4); background: rgba(95,179,179,0.08);
+    padding: 6px 12px; border-radius: 20px;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-panel{
+    background: var(--bg-alt); border: 1px solid var(--panel-line); border-radius: 10px;
+    padding: 30px 26px; font-family: var(--mono); font-size: 13.5px;
+  }
+  .contact-panel .line{ margin-bottom: 10px; }
+  .contact-panel a{ color: var(--amber); text-decoration:none; }
+  .contact-panel a:hover{ text-decoration: underline; }
+  footer{ text-align:center; padding: 30px 0 50px; color: var(--muted); font-family: var(--mono); font-size: 12px; }
+
+  @media (prefers-reduced-motion: reduce){
+    .name-out{ animation: none; width: 9ch; border-right: none; }
+    .bar-fill{ transition: none; }
+  }
+  :focus-visible{ outline: 2px solid var(--teal); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">inbavel<span>.dev</span></div>
+    <ul>
+      <li><a href="#education">education</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#achievements">achievements</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="terminal">
+      <div class="term-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="term-title">whoami.java — running</span>
+      </div>
+      <div class="term-body">
+        <div class="line"><span class="prompt">student@nietcse</span><span class="out-key">:~$</span> <span class="cmd">java Whoami.java</span></div>
+        <div class="name-out">Inbavel V.</div>
+        <div class="role-line">B.E. Computer Science &amp; Engineering — Java Developer in training</div>
+        <p class="objective">
+          Second-year CSE student building a foundation in Java, object-oriented programming, and problem solving —
+          with a growing focus on game development. Looking to trade classroom exercises for real internship
+          problems and keep leveling up as a software engineer.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="mailto:inba2526@gmail.com">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/inbavel-v-057a7a384" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="tel:+916374469474">+91 63744 69474</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="education">
+    <div class="eyebrow">character sheet</div>
+    <h2>Education</h2>
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="who">Nehru Institute of Engineering and Technology</div>
+        <div class="lvl">LVL 2 · Second Year</div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-label"><b>Semester I — CGPA</b><span class="score">8.6 / 10</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="86%"></div></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-label"><b>Semester II — CGPA</b><span class="score">8.7 / 10</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="87%"></div></div>
+      </div>
+
+      <div class="sheet-foot">
+        <div><b>Degree:</b> B.E. Computer Science &amp; Engineering</div>
+        <div><b>Expected Graduation:</b> 2029</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="eyebrow">inventory</div>
+    <h2>Technical Skills</h2>
+    <div class="inventory">
+      <div class="item"><div class="glyph">{ }</div><div class="label">Java Programming</div></div>
+      <div class="item"><div class="glyph">OOP</div><div class="label">Object-Oriented Design</div></div>
+      <div class="item"><div class="glyph">[ ]</div><div class="label">Data Structures (Basics)</div></div>
+      <div class="item"><div class="glyph">?!</div><div class="label">Problem Solving</div></div>
+      <div class="item"><div class="glyph">IJ</div><div class="label">IntelliJ IDEA</div></div>
+      <div class="item"><div class="glyph">##</div><div class="label">Microsoft Office</div></div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="eyebrow">achievements &amp; traits</div>
+    <h2>Achievements</h2>
+    <div class="grid-2">
+      <div>
+        <div class="badge-list">
+          <div class="badge"><div class="ic">✓</div>NPTEL Certification</div>
+        </div>
+        <div style="height:20px"></div>
+        <div class="eyebrow" style="margin-bottom:10px;">languages</div>
+        <div class="tag-row">
+          <span class="tag">Tamil — Native</span>
+          <span class="tag">English</span>
+        </div>
+        <div style="height:20px"></div>
+        <div class="eyebrow" style="margin-bottom:10px;">areas of interest</div>
+        <div class="tag-row">
+          <span class="tag">Java Development</span>
+          <span class="tag">Software Development</span>
+          <span class="tag">Game Development</span>
+          <span class="tag">Problem Solving</span>
+        </div>
+      </div>
+      <div>
+        <div class="tag-row" style="gap:10px;">
+          <span class="tag">Quick Learner</span>
+          <span class="tag">Logical Thinking</span>
+          <span class="tag">Problem-Solving</span>
+          <span class="tag">Team Collaboration</span>
+          <span class="tag">Adaptability</span>
+          <span class="tag">Strong Communication</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="eyebrow">connect</div>
+    <h2>Get in Touch</h2>
+    <div class="contact-panel">
+      <div class="line"><span class="out-key">email</span>&nbsp;&nbsp;→ <a href="mailto:inba2526@gmail.com">inba2526@gmail.com</a></div>
+      <div class="line"><span class="out-key">phone</span>&nbsp;&nbsp;→ <a href="tel:+916374469474">+91 6374469474</a></div>
+      <div class="line"><span class="out-key">linkedin</span> → <a href="https://www.linkedin.com/in/inbavel-v-057a7a384" target="_blank" rel="noopener">inbavel-v-057a7a384</a></div>
+      <div class="line"><span class="out-key">based in</span> → Tamil Nadu, India</div>
+    </div>
+  </section>
+
+  <footer>built by Inbavel V. — compiled 2026</footer>
+</div>
+
+<script>
+  const bars = document.querySelectorAll('.bar-fill');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.style.width = e.target.dataset.width;
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.4});
+  bars.forEach(b=>io.observe(b));
+</script>
+
+</body>
+</html>
